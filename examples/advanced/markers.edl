@@ -1,0 +1,20 @@
+TITLE: kite scooter 15s markers
+FCM: DROP FRAME
+
+001  001      V     C        01:00:00;00 01:00:00;01 01:00:00;00 01:00:00;01  
+ |C:ResolveColorBlue |M:ambience: exterior dusk, quiet |D:1
+
+002  001      V     C        01:00:02;15 01:00:02;16 01:00:02;15 01:00:02;16  
+ |C:ResolveColorBlue |M:whoosh: scooter passes left to right |D:1
+
+003  001      V     C        01:00:05;00 01:00:05;01 01:00:05;00 01:00:05;01  
+ |C:ResolveColorBlue |M:impact: kickstand hits the pavement |D:1
+
+004  001      V     C        01:00:07;21 01:00:07;22 01:00:07;21 01:00:07;22  
+ |C:ResolveColorBlue |M:ui: handlebar button, unlock |D:1
+
+005  001      V     C        01:00:13;00 01:00:13;01 01:00:13;00 01:00:13;01  
+ |C:ResolveColorBlue |M:riser: stops dead as the headlight fires |D:1
+
+006  001      V     C        01:00:13;00 01:00:13;01 01:00:13;00 01:00:13;01  
+ |C:ResolveColorBlue |M:reveal: headlight fires, name card |D:1

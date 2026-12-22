@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cue sheet for mix_layers.py",
+  "type": "object",
+  "required": [
+    "fps",
+    "duration",
+    "cues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "fps": {
+      "description": "'24', '25', '23.976', '29.97' or a ratio",
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "drop_frame": {
+      "type": "boolean"
+    },
+    "start_timecode": {
+      "type": "string"
+    },
+    "sample_rate": {
+      "type": "integer",
+      "default": 48000
+    },
+    "duration": {
+      "description": "integer frame, HH:MM:SS:FF, HH:MM:SS;FF or seconds such as 2.5s",
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "^(\\d{1,2}:\\d{2}:\\d{2}[:;]\\d{2,3}|\\d+(\\.\\d+)?s|\\d+)$"
+        }
+      ]
+    },
+    "library": {
+      "type": "string",
+      "description": "folder of effects, relative to this file"
+    },
+    "stems_gain_db": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "holes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "before"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "before": {
+            "description": "integer frame, HH:MM:SS:FF, HH:MM:SS;FF or seconds such as 2.5s",
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "string",
+                "pattern": "^(\\d{1,2}:\\d{2}:\\d{2}[:;]\\d{2,3}|\\d+(\\.\\d+)?s|\\d+)$"
+              }
+            ]
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 3
+          },
+          "fade_ms": {
+            "type": "number",
+            "default": 8
+          },
+          "floor_db": {
+            "type": "number",
+            "default": -90
+          },
+          "stems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "except": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cue"
+      }
+    }
+  },
+  "$defs": {
+    "cue": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "stem": {
+          "type": "string",
+          "default": "sfx"
+        },
+        "at": {
+          "description": "integer frame, HH:MM:SS:FF, HH:MM:SS;FF or seconds such as 2.5s",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(\\d{1,2}:\\d{2}:\\d{2}[:;]\\d{2,3}|\\d+(\\.\\d+)?s|\\d+)$"
+            }
+          ]
+        },
+        "offset_frames": {
+          "type": "integer"
+        },
+        "offset_ms": {
+          "type": "number"
+        },
+        "anchor": {
+          "oneOf": [
+            {
+              "enum": [
+                "start",
+                "onset",
+                "transient",
+                "peak",
+                "end"
+              ]
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        },
+        "gain_db": {
+          "type": "number"
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "trim_in_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "trim_out_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fade_in_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fade_out_ms": {
+          "type": "number",
+          "minimum": 0,
+          "default": 5
+        },
+        "hpf_hz": {
+          "type": "number"
+        },
+        "lpf_hz": {
+          "type": "number"
+        },
+        "reverb": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rt60_s": {
+              "type": "number"
+            },
+            "predelay_ms": {
+              "type": "number"
+            },
+            "wet_db": {
+              "type": "number"
+            },
+            "dry_db": {
+              "type": "number"
+            },
+            "hpf_hz": {
+              "type": "number"
+            },
+            "lpf_hz": {
+              "type": "number"
+            },
+            "seed": {
+              "type": "integer"
+            }
+          }
+        },
+        "perspective": {
+          "type": "object",
+          "required": [
+            "distance_m"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "distance_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "ref_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "temperature_c": {
+              "type": "number"
+            },
+            "humidity_pct": {
+              "type": "number"
+            },
+            "air": {
+              "type": "boolean"
+            },
+            "delay": {
+              "type": "boolean"
+            }
+          }
+        },
+        "loop_to": {
+          "description": "integer frame, HH:MM:SS:FF, HH:MM:SS;FF or seconds such as 2.5s",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^(\\d{1,2}:\\d{2}:\\d{2}[:;]\\d{2,3}|\\d+(\\.\\d+)?s|\\d+)$"
+            }
+          ]
+        },
+        "loop_xfade_ms": {
+          "type": "number"
+        },
+        "gain_points": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "description": "integer frame, HH:MM:SS:FF, HH:MM:SS;FF or seconds such as 2.5s",
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(\\d{1,2}:\\d{2}:\\d{2}[:;]\\d{2,3}|\\d+(\\.\\d+)?s|\\d+)$"
+                  }
+                ]
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "description": "Spotting types. category follows editorial convention (hard, design, background, foley, ui); stem is the output stem; priority 1 is foreground. Each layer is filled from a file named <type>_<role>[_take].wav. anchor is the point of the file that lands on the spotted frame.",
+  "types": {
+    "impact": {
+      "category": "hard",
+      "stem": "hard",
+      "priority": 1,
+      "note": "click carries the sync, body the material, sub the weight",
+      "layers": [
+        {
+          "role": "click",
+          "anchor": "transient",
+          "gain_db": -9,
+          "hpf_hz": 1800
+        },
+        {
+          "role": "body",
+          "anchor": "transient",
+          "gain_db": -6,
+          "hpf_hz": 60
+        },
+        {
+          "role": "sub",
+          "anchor": "start",
+          "gain_db": -9,
+          "lpf_hz": 120
+        }
+      ]
+    },
+    "reveal": {
+      "category": "design",
+      "stem": "hard",
+      "priority": 1,
+      "note": "the hero moment; clear the air before it",
+      "stop_down_frames": 3,
+      "stop_down_stems": [
+        "design"
+      ],
+      "layers": [
+        {
+          "role": "click",
+          "anchor": "transient",
+          "gain_db": -6,
+          "hpf_hz": 1800
+        },
+        {
+          "role": "body",
+          "anchor": "transient",
+          "gain_db": -3,
+          "hpf_hz": 60,
+          "reverb": {
+            "rt60_s": 1.4,
+            "predelay_ms": 25,
+            "wet_db": -12,
+            "hpf_hz": 300,
+            "seed": 7
+          }
+        },
+        {
+          "role": "sub",
+          "anchor": "start",
+          "gain_db": -6,
+          "lpf_hz": 120
+        }
+      ]
+    },
+    "whoosh": {
+      "category": "design",
+      "stem": "design",
+      "priority": 2,
+      "note": "anchor the loudest point on the frame the object passes or the cut happens",
+      "layers": [
+        {
+          "role": "air",
+          "anchor": "peak",
+          "gain_db": -9,
+          "hpf_hz": 150
+        }
+      ]
+    },
+    "riser": {
+      "category": "design",
+      "stem": "design",
+      "priority": 2,
+      "note": "spot it on the frame it must stop, not where it starts",
+      "layers": [
+        {
+          "role": "build",
+          "anchor": "end",
+          "gain_db": -12,
+          "hpf_hz": 200,
+          "fade_out_ms": 3
+        }
+      ]
+    },
+    "ui": {
+      "category": "ui",
+      "stem": "ui",
+      "priority": 2,
+      "note": "one take per press; rotate takes on repeats",
+      "layers": [
+        {
+          "role": "tick",
+          "anchor": "transient",
+          "gain_db": -12,
+          "hpf_hz": 500
+        }
+      ]
+    },
+    "cut": {
+      "category": "design",
+      "stem": "design",
+      "priority": 3,
+      "note": "only if the picture cut needs help; most do not",
+      "layers": [
+        {
+          "role": "air",
+          "anchor": "peak",
+          "gain_db": -18,
+          "hpf_hz": 600
+        }
+      ]
+    },
+    "ambience": {
+      "category": "background",
+      "stem": "amb",
+      "priority": 3,
+      "note": "runs to the end of the programme; change it at location changes",
+      "layers": [
+        {
+          "role": "bed",
+          "anchor": "start",
+          "gain_db": -20,
+          "hpf_hz": 80,
+          "fade_in_ms": 200,
+          "loop": true
+        }
+      ]
+    }
+  }
+}

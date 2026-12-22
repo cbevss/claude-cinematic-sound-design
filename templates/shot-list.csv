@@ -1,0 +1,5 @@
+shot,in,out,description,events
+1,0,50,Macro of the lid edge,ambience@0 room tone for the whole spot; whoosh@38 camera sweeps past the hinge
+2,50,100,Lid closes,impact@74 lid meets base
+3,100,150,Product turns to camera,riser@150 build into the reveal
+4,150,250,End card,reveal@150 logo lands

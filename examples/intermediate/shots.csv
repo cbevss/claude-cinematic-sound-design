@@ -1,0 +1,5 @@
+shot,in,out,description,events
+1,0,60,Desk in morning light,ambience@0 quiet room; whoosh@56 push in to the lamp
+2,60,120,Finger taps the lamp base,ui@75 tap; ui@96 second tap raises the light
+3,120,180,Arm swings down,riser@180 tension that stops as the arm locks
+4,180,250,Arm clicks into place,impact@180 arm locks; reveal@205 name appears

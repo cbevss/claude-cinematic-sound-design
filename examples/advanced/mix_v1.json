@@ -1,0 +1,150 @@
+{
+  "title": "fictional e-scooter, 15 s, 29.97 drop-frame",
+  "fps": "29.97",
+  "drop_frame": true,
+  "start_timecode": "01:00:00;00",
+  "duration": 450,
+  "library": "out/sfx",
+  "holes": [
+    {
+      "before": "01:00:13;00",
+      "frames": 4,
+      "stems": [
+        "design",
+        "amb"
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "id": "bed",
+      "file": "ambience_bed.wav",
+      "stem": "amb",
+      "at": 0,
+      "anchor": "start",
+      "gain_db": -20,
+      "fade_in_ms": 300,
+      "loop_to": 450
+    },
+    {
+      "id": "pass_near",
+      "file": "whoosh_air_1.wav",
+      "stem": "design",
+      "at": "01:00:02;15",
+      "anchor": "peak",
+      "gain_db": -8,
+      "pan": -0.6,
+      "hpf_hz": 150
+    },
+    {
+      "id": "pass_far",
+      "file": "whoosh_air_2.wav",
+      "stem": "design",
+      "at": "01:00:02;21",
+      "anchor": "peak",
+      "gain_db": 2,
+      "pan": 0.7,
+      "perspective": {
+        "distance_m": 12,
+        "temperature_c": 10,
+        "humidity_pct": 70
+      },
+      "reverb": {
+        "rt60_s": 0.7,
+        "predelay_ms": 30,
+        "wet_db": -16,
+        "seed": 3
+      }
+    },
+    {
+      "id": "stand_click",
+      "file": "impact_click.wav",
+      "stem": "hard",
+      "at": "01:00:05;00",
+      "anchor": "transient",
+      "gain_db": -10,
+      "hpf_hz": 1800
+    },
+    {
+      "id": "stand_body",
+      "file": "impact_body.wav",
+      "stem": "hard",
+      "at": "01:00:05;00",
+      "anchor": "transient",
+      "gain_db": -9,
+      "hpf_hz": 60
+    },
+    {
+      "id": "unlock",
+      "file": "ui_tick_1.wav",
+      "stem": "ui",
+      "at": "01:00:07;21",
+      "anchor": "transient",
+      "gain_db": -32
+    },
+    {
+      "id": "charge",
+      "file": "riser_build.wav",
+      "stem": "design",
+      "at": "01:00:13;00",
+      "anchor": "end",
+      "gain_db": -12,
+      "hpf_hz": 200,
+      "fade_out_ms": 3,
+      "offset_frames": -4
+    },
+    {
+      "id": "head_click",
+      "file": "reveal_click.wav",
+      "stem": "hard",
+      "at": "01:00:13;00",
+      "anchor": "transient",
+      "gain_db": -6,
+      "hpf_hz": 1800
+    },
+    {
+      "id": "head_body",
+      "file": "reveal_body.wav",
+      "stem": "hard",
+      "at": "01:00:13;00",
+      "anchor": "transient",
+      "gain_db": -4,
+      "hpf_hz": 60,
+      "reverb": {
+        "rt60_s": 1.4,
+        "predelay_ms": 25,
+        "wet_db": -12,
+        "hpf_hz": 300,
+        "seed": 7
+      }
+    },
+    {
+      "id": "head_sub",
+      "file": "reveal_sub.wav",
+      "stem": "hard",
+      "at": "01:00:13;00",
+      "anchor": "start",
+      "gain_db": -6,
+      "lpf_hz": 120
+    },
+    {
+      "id": "swish",
+      "file": "whoosh_air_2.wav",
+      "stem": "design",
+      "at": "01:00:07;21",
+      "anchor": "peak",
+      "gain_db": 0,
+      "hpf_hz": 1200,
+      "note": "sweetener on the button press"
+    },
+    {
+      "id": "temp_music",
+      "file": "drone_pad.wav",
+      "stem": "ref_music",
+      "at": 0,
+      "anchor": "start",
+      "gain_db": -9,
+      "loop_to": 450
+    }
+  ]
+}

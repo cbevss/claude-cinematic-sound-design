@@ -1,0 +1,32 @@
+{
+  "sounds": [
+    {
+      "file": "impact_body_library.wav",
+      "licence": "library-paid",
+      "source_url": "https://example.com/library/item",
+      "licence_ref": "order number and seat holder",
+      "sha256": ""
+    },
+    {
+      "file": "door_close.wav",
+      "licence": "CC-BY-4.0",
+      "title": "Door close, wooden",
+      "author": "author name as shown on the sound page",
+      "source_url": "https://example.com/sounds/123",
+      "modified": true,
+      "sha256": ""
+    },
+    {
+      "file": "cloth_move.wav",
+      "licence": "CC0-1.0",
+      "source_url": "https://example.com/sounds/456",
+      "sha256": ""
+    },
+    {
+      "file": "logo_hit.wav",
+      "licence": "original",
+      "source": "recorded or synthesised for this project",
+      "sha256": ""
+    }
+  ]
+}
